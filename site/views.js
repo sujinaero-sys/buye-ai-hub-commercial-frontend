@@ -1,4 +1,4 @@
-(()=>{const{el,api,note,VIEWS,show}=window.BUYE,uid=()=>crypto.randomUUID();
+﻿(()=>{const{el,api,note,VIEWS,show}=window.BUYE,uid=()=>crypto.randomUUID();
 const sel=(id,o)=>el('select',{id},o.map(([v,t])=>el('option',{value:v},t)));
 const fld=(b,id,l,n)=>b.append(el('label',{htmlFor:id},l),n);
 const btn=(t,fn)=>el('button',{className:'p',onclick:fn},t);
@@ -52,4 +52,5 @@ VIEWS['Admin']=async v=>{const[us,pl,cl]=await Promise.all([api('adminUsers'),ap
  fld(g,'ge','User email (must have signed in once)',em);fld(g,'gp','Plan',pp);fld(g,'gd','Days',dy);
  g.append(btn('Apply',go(v,()=>api('adminSetPlan',{email:em.value,plan:pp.value,days:dy.value}),()=>show('Admin'))),btn('Backup now',go(v,()=>api('adminBackup'),r=>note(v,'Backup '+r.folder+' ('+r.files+' files)'))));v.append(g);
  us.forEach(x=>v.append(el('p',{},`${x.email} \u00b7 ${x.plan}${x.expiresAt?' until '+x.expiresAt:''}`)))};
+VIEWS['Claude AI Workspace']=async v=>{v.append(el('div',{className:'card'},el('h2',{},'Claude AI Workspace'),el('p',{},'Access your dedicated Claude AI conversation.'),el('a',{href:'https://claude.ai/chat/61b279b3-0208-3aa1-bbd8-90ca5f5729ba',target:'_blank',rel:'noopener noreferrer'},'Open Claude AI Workspace')))};
 })();
